@@ -1,0 +1,21 @@
+.env
+*.env
+!.env.example
+
+# Generated from DATABASE_URL. Contains a password.
+profiles.yml
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+target/
+dbt_packages/
+logs/
+.user.yml
+
+.DS_Store
+
+# scratch
+_to_delete_*

@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Both source tables as loaded by scripts/load_raw.py. Every column is text.
+      No casting, renaming or coercion happens here - that is the staging layer's
+      job, where it is visible in version control and a bad cast surfaces as a
+      failing test rather than a silently dropped value.
+    schema: raw
+    tables:
+      - name: hubspot_companies
+        description: >
+          HubSpot company records written by Project 3 (what-sales-sees). The
+          canonical account table. plait_account_id is the company's email
+          domain, which is the only identifier that survives a regeneration of
+          the underlying event data.
+        columns:
+          - name: plait_account_id
+            description: Email domain. The join key.
+            tests:
+              - not_null
+              - unique
+          - name: plait_composite_score
+            description: >
+              Internal behaviour score, 0-100. Derived from synthetic product
+              events, so treat the number as illustrative of the mechanism
+              rather than as a measurement of a real company.
+            tests:
+              - not_null
+
+      - name: external_intent
+        description: >
+          Project 5 (plait-external-intent) output. Real signal on real
+          companies: timing from dated public job posts, fit from homepage tech
+          detection, maturity from public GitHub activity.
+        columns:
+          - name: account_id
+            description: Project 5 slug. Unique, but not the join key.
+            tests:
+              - not_null
+              - unique
+          - name: domain
+            description: >
+              The join key. Null for 23 of 79 accounts where Project 5 could not
+              resolve a homepage - those accounts have no fit score and no
+              composite score, and are the No External Signal state.
+            tests:
+              - unique
+          - name: external_intent_score
+            description: >
+              Blank where the pipeline found no measurable signal. Never zero.
+              Absence of signal is not evidence of low intent.

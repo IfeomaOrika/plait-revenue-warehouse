@@ -1,0 +1,64 @@
+name: plait_revenue_warehouse
+version: "1.0.0"
+config-version: 2
+
+profile: plait
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Every threshold in the project lives here and nowhere else, so a reader can
+# see all of them at once and a change cannot be made in one model and missed
+# in another. The reasoning for each is in the README; the short version is in
+# the comments.
+vars:
+  # Internal behaviour score, from Project 3's plait_composite_score.
+  #
+  # The distribution is heavily quantised - 25 accounts sit at exactly 100 and
+  # 25 at exactly 35 - so the median gap between adjacent scores is zero and
+  # the usual "gap relative to typical spacing" test says nothing. Measured
+  # against distinct values instead (17 of them across an 85 point range, so
+  # ~5.3 apart), the 14 point gap between 65 and 51 is the widest by a factor
+  # of 2.6. It splits the book 42/37. Anything from 52 to 64 gives the same
+  # split; 60 is the readable one.
+  internal_score_threshold: 60
+
+  # External intent score, from Project 5.
+  #
+  # Sits in the 2.0 point gap between 31.8 and 29.8, against a median gap of
+  # 0.60 - so 3.3x typical spacing. 18 of 56 scored accounts land above it.
+  #
+  # 20 was the other candidate and is better on the numbers: a 2.6 point gap
+  # and an even 28/28 split. 30 was chosen because "high external intent"
+  # describing half of every scored account claims less than describing the top
+  # third, and 18 accounts is a workable outbound list. That is a judgement
+  # about what the label should mean, not a statistical one.
+  external_score_threshold: 30
+
+  # Fit sub-signal line, used for reporting rather than state assignment.
+  #
+  # Marks the break between companies running a deliberate GTM or analytics
+  # stack and companies running Google Analytics and nothing else. Fit takes
+  # ten distinct values; the gap from 33.3 down to 8.3 is 25 points against a
+  # median of well under one, so this is the clearest boundary in any of the
+  # three scores.
+  #
+  # The build brief put this at 58 and said it separated competitor-analytics
+  # users from everyone else. It does not: those accounts score 50.0 to 53.3,
+  # below 58, and two accounts running Segment and HubSpot score 78.3 above
+  # them. The line is real, the description was wrong.
+  fit_signal_threshold: 20
+
+models:
+  plait_revenue_warehouse:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

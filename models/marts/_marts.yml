@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: account_priority
+    description: >
+      One row per company in the CRM, with a combined account state and a rank
+      inside that state. This is what the HubSpot sync reads.
+
+      Ranks are within state and are not comparable across states. Rank 1 in
+      Outbound Play and rank 1 in Priority Outreach are the tops of two
+      different queues.
+    columns:
+      - name: account_key
+        description: The company's email domain. Primary key.
+        tests:
+          - not_null
+          - unique
+
+      - name: account_state
+        description: One of five states. Labels name the action, not the coordinates.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Priority Outreach
+                - Expansion Play
+                - Outbound Play
+                - Hold
+                - No External Signal
+
+      - name: account_rank
+        description: Rank within state, ordered by the signal that qualified the account.
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              inclusive: true
+
+      - name: internal_score
+        description: Behaviour score from Project 3. Present for every account.
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+              inclusive: true
+
+      - name: external_score
+        description: >
+          Intent score from Project 5. Null where the signal could not be
+          measured. Never zero-filled - the null is load-bearing.
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+              inclusive: true
+
+      - name: hubspot_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_account_state
+    description: >
+      The join and the state assignment. One row per HubSpot account; the left
+      join against external intent must not change the row count.
+    columns:
+      - name: account_key
+        tests:
+          - not_null
+          - unique
