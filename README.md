@@ -4,10 +4,6 @@ A Postgres and dbt warehouse that combines two independent account scores into a
 single sales-ready state, ranks accounts inside each state, and syncs the result
 back to HubSpot company records.
 
-The sixth project in a go-to-market data stack built around Plait, a fictional
-self-serve analytics product. Plait is the only fictional element. Every
-pipeline, transformation, API call and data source is real.
-
 ---
 
 ## The problem
@@ -22,110 +18,88 @@ engaged an account is with the product.
 dated public job posts, homepage tech detection, public GitHub activity. Tells
 you whether an account is showing market signal.
 
-Sales cannot act on two CSVs in two places. That is what this project fixes.
+Neither one is much use to a rep on its own, and a rep should not have to open two spreadsheets and cross-reference them. This project is the layer that joins them.
 
 ## The argument
 
-**Two independent scores that mean different things should not be averaged.**
+## Design Principle
 
-High internal with low external and low internal with high external need
-different sales actions. One is an expansion conversation with someone already
-inside the product. The other is cold outbound to a company showing market
-intent but no product engagement. A weighted average puts both near the middle
-of one ranked list and destroys the exact distinction that makes combining the
-scores worth doing.
+**Two independent scores that measure different things should not be averaged.**
 
-So accounts land in a matrix, not on a single axis.
+The internal score measures **product engagement**. 
 
-## The five states
+The external score measures **market intent**. They answer different questions.
 
-| State | Internal | External | What it means | Accounts |
-|---|---|---|---|---|
-| Priority Outreach | high | high | Using the product and showing market signal | 11 |
-| Expansion Play | high | low | Engaged with the product, no external trigger | 21 |
-| Outbound Play | low | high | Market signal without product engagement | 7 |
-| Hold | low | low | Neither signal present | 17 |
-| No External Signal | any | not measured | External pipeline found nothing to measure | 23 |
+Consider these two accounts:
 
-Labels name the action, not the coordinates. A rep reading a HubSpot record
-should not have to work out which quadrant is which.
+* **Account A:** Uses the product every day but shows no external buying signals.
+* **Account B:** Barely uses the product but is hiring, adopting new tools, and showing strong external intent.
 
-### Why the fifth state is not optional
+A weighted average gives both accounts a similar overall score, even though they require completely different sales actions.
 
-23 of 79 accounts have no external score, because the external pipeline could
-not resolve a homepage for them and therefore never measured fit.
+Account A is an **expansion opportunity** because it is already engaged with the product.
 
-They are unmeasured, not cold. Writing zero for them would push them into Hold
-alongside genuinely uninterested accounts and would make the model claim
-something the data does not support.
+Account B is an **outbound opportunity** because it has not adopted the product but is showing signs that it may be entering the market.
 
-In the warehouse this is a `null`. In HubSpot the property is left blank, not set
-to zero. HubSpot filters blank and `0` differently, so the distinction survives
-into how sales actually segments.
+The warehouse therefore does not combine the scores into a single ranking. Instead, it places each account into a **sales state** based on the combination of its internal and external signals. Accounts are then ranked **within** each state, allowing sales teams to prioritise opportunities without losing the distinction between different buying situations.
 
-There is a dbt test asserting that no account carries an external score of
-exactly zero, and another asserting that every unmeasured account is in the fifth
-state and nothing else is.
+## The Five States
 
-## Thresholds
+Every account belongs to one of five sales states based on the combination of its internal engagement and external market intent.
 
-Every threshold lives in `dbt_project.yml` as a var, with its derivation in a
-comment beside it. One place to read them all, and no way to change one model and
-miss another.
+The state describes **the recommended sales action**, not simply where the account sits on a scoring scale.
 
-Each was chosen by finding a gap in the actual distribution that is wide relative
-to typical spacing, then checking that the resulting split does not leave a state
-nearly empty or push most of the book into "high". `scripts/profile_scores.py`
-prints the evidence.
+| State                  | Internal | External     | Sales Action                                                                                      |
+| ---------------------- | -------- | ------------ | ------------------------------------------------------------------------------------------------- |
+| **Priority Outreach**  | High     | High         | Active in the product and showing strong market intent. Contact immediately.                      |
+| **Expansion Play**     | High     | Low          | Already engaged with the product. Focus on expansion or upgrade conversations.                    |
+| **Outbound Play**      | Low      | High         | Limited product usage but strong external buying signals. Prospect proactively.                   |
+| **Hold**               | Low      | Low          | Neither signal suggests immediate sales action. Monitor rather than prioritise.                   |
+| **No External Signal** | Any      | Not measured | Insufficient external data to classify market intent. Prioritise using internal engagement alone. |
 
-| Threshold | Value | Gap it sits in | Split |
-|---|---|---|---|
-| Internal score | 60 | 14 points, between 65 and 51 | 42 high / 37 low |
-| External score | 30 | 2.0 points, between 31.8 and 29.8 — 3.3× median | 18 of 56 scored high |
-| Fit sub-signal | 20 | 25 points, between 33.3 and 8.3 — 42× median | 10 of 56 |
+### Why "No External Signal" Exists
 
-**Internal at 60.** The distribution is heavily quantised: 25 accounts sit at
-exactly 100 and 25 at exactly 35, so the median gap between adjacent scores is
-zero and the usual gap-ratio test says nothing. Measured against distinct values
-instead — 17 of them across an 85-point range, so roughly 5.3 apart — the
-14-point gap between 65 and 51 is the widest by a factor of 2.6. Any value from
-52 to 64 produces the identical split; 60 is the readable one.
+An account with no external score is **unmeasured**, not **low intent**.
 
-**External at 30.** A cutoff of 20 is better on the numbers: a wider gap (2.6)
-and an even 28/28 split. 30 was chosen anyway, because "high external intent"
-describing half of every scored account claims less than describing the top
-third, and 18 accounts is a workable outbound list. That is a judgement about
-what the label should mean, not a statistical one, and it should be read as such.
+For 23 of the 79 companies, the external pipeline could not resolve a company homepage, so no external signals could be collected. Assigning these companies a score of zero would incorrectly classify them as low intent.
 
-**Fit at 20.** Marks the break between companies running a deliberate GTM or
-analytics stack and companies running Google Analytics and nothing else. Used for
-reporting, not for state assignment.
+The warehouse preserves this distinction by storing the external score as `NULL` rather than `0`. In HubSpot, the field remains blank, allowing sales teams to distinguish between **"no signal"** and **"low signal"** when filtering accounts.
 
-## Ranking
+---
 
-**Rank within state. Not globally.**
+## Threshold Selection
 
-A single global rank re-collapses the matrix into one ordered list, which is the
-exact thing the matrix exists to avoid. Give every account one number from 1 to
-79 and a rep reads the number and ignores the state, at which point the project
-has argued for a structure and then discarded it.
+Every threshold is defined centrally in `dbt_project.yml`, ensuring that every model uses the same values.
 
-**Rank 1 in Outbound Play and rank 1 in Priority Outreach are not comparable.**
-They are the tops of two different queues requiring two different actions.
+Rather than choosing arbitrary cut-offs, thresholds were selected by analysing the score distributions and identifying natural breaks that separated high- and low-signal accounts while keeping each state practically useful for sales.
 
-Each state is ordered by the signal that qualified the account for it:
+| Threshold      | Value | Result                                                                                       |
+| -------------- | ----: | -------------------------------------------------------------------------------------------- |
+| Internal Score |    60 | Separates engaged from less-engaged accounts                                                 |
+| External Score |    30 | Identifies the strongest third of externally scored companies                                |
+| Fit Score      |    20 | Separates companies with a deliberate GTM stack from those with only basic analytics tooling |
 
-| State | Ordered by | Why |
-|---|---|---|
-| Priority Outreach | internal | Already engaged; depth of engagement leads |
-| Expansion Play | internal | The only signal present that matters |
-| Outbound Play | external | Product engagement is low by definition |
-| Hold | internal | Least-cold first, if anyone works the list |
-| No External Signal | internal | The only signal measured |
+The supporting analysis is generated by `scripts/profile_scores.py`, which profiles the score distributions and evaluates candidate thresholds.
 
-Ties break on `account_key`. The internal score is heavily quantised — 25
-accounts share the value 100 — so without a deterministic tiebreak ranks would
-reshuffle on every run and nothing downstream could be compared across syncs.
+---
+
+## Ranking Within States
+
+Accounts are ranked **within their sales state**, not across the entire account book.
+
+A global ranking would immediately undo the purpose of the state model by reducing every account to a single ordered list.
+
+Instead, each state is ordered using the signal most relevant to that sales motion.
+
+| State                  | Ranked By      | Reason                                                        |
+| ---------------------- | -------------- | ------------------------------------------------------------- |
+| **Priority Outreach**  | Internal Score | Product engagement determines urgency.                        |
+| **Expansion Play**     | Internal Score | Existing engagement drives expansion opportunities.           |
+| **Outbound Play**      | External Score | External intent is the qualifying signal.                     |
+| **Hold**               | Internal Score | Least-cold accounts appear first if the queue is ever worked. |
+| **No External Signal** | Internal Score | Internal engagement is the only available measure.            |
+
+Where accounts share the same score, `account_key` provides a deterministic tie-break so rankings remain stable across repeated pipeline runs.
 
 ## Stack
 
