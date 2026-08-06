@@ -6,6 +6,9 @@ back to HubSpot company records.
 
 ---
 
+<img width="1438" height="594" alt="image" src="https://github.com/user-attachments/assets/e05b0157-234c-44a5-b6e3-517c0c05d588" />
+
+
 ## The problem
 
 Two scores had been living in two repos as two CSVs.
