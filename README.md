@@ -1,5 +1,7 @@
 # plait-revenue-warehouse
 
+**Live page:** [ifeomaorika.github.io/plait-revenue-warehouse](https://ifeomaorika.github.io/plait-revenue-warehouse/)
+
 A Postgres and dbt warehouse that combines two independent account scores into a
 single sales-ready state, ranks accounts inside each state, and syncs the result
 back to HubSpot company records.
