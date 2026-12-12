@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plait Revenue Warehouse | Ifeoma Orika</title>
+<meta name="description" content="A warehouse that joins two independent account scores, product engagement and market intent, into one of five sales states, ranks accounts within each state, and syncs the result back to HubSpot.">
+<meta property="og:title" content="Plait Revenue Warehouse">
+<meta property="og:description" content="A warehouse that joins two independent account scores, product engagement and market intent, into one of five sales states, ranks accounts within each state, and syncs the result back to HubSpot.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--text:#18181b;--muted:#5f6068;--line:#e4e4e0;--ring:rgba(0,0,0,.08);
+ --accent:#1f5fbf;--accent-soft:#e8effa;--good:#127a3a;--warn:#b7791f;--crit:#c53030;
+ --c1:#1f5fbf;--c2:#e0671f;--c3:#0f9b8e;--c4:#c99a06;--c5:#b23a48;--c6:#6b4fd8;--c7:#5f6068}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--card:#1a1a1d;--text:#ececec;--muted:#a1a1aa;--line:#2c2c30;--ring:rgba(255,255,255,.08);
+ --accent:#6ea2ff;--accent-soft:#1c2a44;--good:#4ccb7a;--warn:#e9b44c;--crit:#f07171;
+ --c1:#6ea2ff;--c2:#f0894a;--c3:#38c7b7;--c4:#e2b93b;--c5:#e0687a;--c6:#9d87f2;--c7:#9a9aa3}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+.lede{font-size:17px;color:var(--muted);max-width:760px;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:8px 14px;border-radius:9px;border:1px solid var(--ring);background:var(--card);color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+section{margin-top:38px}
+h2{font-size:21px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 6px}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:14px;padding:20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:30px;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--accent-soft)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll thead th{position:sticky;top:0;background:var(--card)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search],select{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.crit{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bar-track{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:4px}
+figure{margin:0}figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.flow .step{background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:10px 12px}
+.flow .step b{display:block;font-size:13px}.flow .step span{color:var(--muted);font-size:12.5px}
+.flow .arr{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0}
+ul.tight{margin:6px 0 0;padding-left:18px}ul.tight li{margin:3px 0}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .proj{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+footer .proj a{text-decoration:none}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}h1{font-size:27px}.bar-row{grid-template-columns:100px 1fr 48px}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Analytics engineering · Postgres + dbt</div>
+  <h1>Plait Revenue Warehouse</h1>
+  <p class="lede">A warehouse that joins two independent account scores, product engagement and market intent, into one of five sales states, ranks accounts within each state, and syncs the result back to HubSpot.</p>
+  <div class="chips"><span class="chip">Postgres (Neon)</span><span class="chip">dbt-core</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">HubSpot API</span><span class="chip">Data tests</span></div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/IfeomaOrika/plait-revenue-warehouse">View the code on GitHub</a>
+    <a class="btn" href="https://github.com/IfeomaOrika">More projects</a>
+  </div>
+</header>
+
+<div class="tiles">
+ <div class="card tile"><div class="k">Sales states</div><div class="v">5</div><div class="d">instead of one blended score</div></div>
+ <div class="card tile"><div class="k">dbt models</div><div class="v">4</div><div class="d">staging → intermediate → mart</div></div>
+ <div class="card tile"><div class="k">dbt tests passing</div><div class="v">22/22</div><div class="d">last build 2026-07-29</div></div>
+ <div class="card tile"><div class="k">HubSpot fields written</div><div class="v">4</div><div class="d">and deliberately not a fifth</div></div>
+</div>
+<section><h2>The argument</h2><p class="callout" style="max-width:820px">Two scores that measure different things shouldn't be averaged. An account that uses the product daily but shows no market signal, and one that barely uses it but is hiring and buying tools, land on the same average. They need completely different sales motions. So the warehouse places each account in a state, then ranks it inside that state.</p></section>
+<section><h2>The five states</h2><div class="grid3">
+ <div class="card" style="border-top:3px solid var(--good)"><div class="eyebrow">Internal high · External high</div><h3 style="margin-top:4px">Priority Outreach</h3><p class="note" style="margin:0">Active in the product and showing market intent. Contact now. Ranked by internal score.</p></div>
+ <div class="card" style="border-top:3px solid var(--c1)"><div class="eyebrow">Internal high · External low</div><h3 style="margin-top:4px">Expansion Play</h3><p class="note" style="margin:0">Already engaged. Expansion or upgrade conversation. Ranked by internal score.</p></div>
+ <div class="card" style="border-top:3px solid var(--c2)"><div class="eyebrow">Internal low · External high</div><h3 style="margin-top:4px">Outbound Play</h3><p class="note" style="margin:0">Little product use, strong external signal. Prospect proactively. Ranked by external score.</p></div>
+ <div class="card" style="border-top:3px solid var(--c7)"><div class="eyebrow">Internal low · External low</div><h3 style="margin-top:4px">Hold</h3><p class="note" style="margin:0">Neither signal says act now. Monitor. Least-cold first if the queue is ever worked.</p></div>
+ <div class="card" style="border-top:3px solid var(--c4)"><div class="eyebrow">Internal any · External not measured</div><h3 style="margin-top:4px">No External Signal</h3><p class="note" style="margin:0">Unmeasured is not low intent. 23 of 79 had no resolvable homepage, so the score stays NULL, never 0.</p></div>
+ <div class="card"><div class="eyebrow">Thresholds</div><h3 style="margin-top:4px">Chosen from the data</h3><p class="note" style="margin:0">Internal 60, external 30, fit 20, all set once in dbt_project.yml after profiling the score distributions.</p></div>
+</div></section>
+<section><h2>How data moves</h2><div class="flow"><div class="step"><b>HubSpot companies</b><span>internal score (What Sales Sees)</span></div><span class="arr">→</span><div class="step"><b>External intent CSV</b><span>Plait External Intent</span></div><span class="arr">→</span><div class="step"><b>raw</b><span>both sources, all text</span></div><span class="arr">→</span><div class="step"><b>staging</b><span>cast + rename (views)</span></div><span class="arr">→</span><div class="step"><b>intermediate</b><span>join + state matrix</span></div><span class="arr">→</span><div class="step"><b>mart</b><span>within-state rank (table)</span></div><span class="arr">→</span><div class="step"><b>HubSpot</b><span>4 properties, dry-run by default</span></div></div>
+<p class="note" style="margin-top:12px">Postgres on Neon (free tier), dbt-core, and a hand-rolled Python sync. No paid tools anywhere.</p></section>
+<section class="grid2">
+ <div class="card"><h3>Last dbt build</h3><div class="scroll" style="max-height:340px;border:0"><table><thead><tr><th>Node</th><th>Type</th><th>Status</th><th class="n">Time</th></tr></thead><tbody><tr><td><code>stg_hubspot_companies</code></td><td>model</td><td><span class="pill good">success</span></td><td class="n">3.13s</td></tr><tr><td><code>stg_external_intent</code></td><td>model</td><td><span class="pill good">success</span></td><td class="n">3.45s</td></tr><tr><td><code>int_account_state</code></td><td>model</td><td><span class="pill good">success</span></td><td class="n">3.48s</td></tr><tr><td><code>account_priority</code></td><td>model</td><td><span class="pill good">success</span></td><td class="n">3.51s</td></tr><tr><td><code>source_unique_raw_external_intent_account_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.77s</td></tr><tr><td><code>source_not_null_raw_external_intent_account_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.81s</td></tr><tr><td><code>source_not_null_raw_hubspot_companies_plait_account_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.85s</td></tr><tr><td><code>source_not_null_raw_hubspot_companies_plait_composite_score</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.92s</td></tr><tr><td><code>source_unique_raw_hubspot_companies_plait_account_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.52s</td></tr><tr><td><code>source_unique_raw_external_intent_domain</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.62s</td></tr><tr><td><code>not_null_int_account_state_account_key</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.56s</td></tr><tr><td><code>unique_int_account_state_account_key</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.92s</td></tr><tr><td><code>assert_external_score_never_zero_filled</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.50s</td></tr><tr><td><code>assert_unmeasured_accounts_are_in_fifth_state</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.54s</td></tr><tr><td><code>assert_rank_is_dense_within_state</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.64s</td></tr><tr><td><code>accepted_values_account_priority_account_state__Priority_Outreach__Expansion_Play__Outbound_Play__Hold__No_External_Signal</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.84s</td></tr><tr><td><code>dbt_utils_accepted_range_account_priority_external_score__True__100__0</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.59s</td></tr><tr><td><code>dbt_utils_accepted_range_account_priority_internal_score__True__100__0</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.54s</td></tr><tr><td><code>dbt_utils_accepted_range_account_priority_account_rank__True__1</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.83s</td></tr><tr><td><code>not_null_account_priority_account_key</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.54s</td></tr><tr><td><code>not_null_account_priority_account_rank</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.54s</td></tr><tr><td><code>not_null_account_priority_account_state</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.56s</td></tr><tr><td><code>not_null_account_priority_hubspot_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.47s</td></tr><tr><td><code>not_null_account_priority_internal_score</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">2.65s</td></tr><tr><td><code>unique_account_priority_account_key</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">3.03s</td></tr><tr><td><code>unique_account_priority_hubspot_id</code></td><td>test</td><td><span class="pill good">pass</span></td><td class="n">3.40s</td></tr></tbody></table></div></div>
+ <div class="card"><h3>What the build brief got wrong</h3><ul class="tight">
+  <li><b>The two projects had zero overlap.</b> 0 of 32 accounts matched. Fixed by seeding one project's companies from the other and keying on a stable slug.</li>
+  <li><b>An external cutoff of 60 was impossible.</b> The real maximum was 57.6, so it would have emptied two states.</li>
+  <li><b>The correlation finding was backwards.</b> On the full run, timing correlates at r = 0.81 with the composite, not 0.46. The weights are working.</li>
+  <li><b>A silent auth failure looked like a coverage note.</b> A bad GitHub token printed "found orgs for 0/79" and quietly dropped 15% of the score.</li>
+ </ul><p class="note" style="margin-top:8px">Verifying the join before writing a single model is what caught all of this.</p></div>
+</section>
+<section><figure><img src="https://github.com/user-attachments/assets/e05b0157-234c-44a5-b6e3-517c0c05d588" alt="HubSpot company records with warehouse-written properties" loading="lazy"><figcaption>HubSpot after the sync: account state, rank within state, and external score (blank when unmeasured).</figcaption></figure></section>
+<section><p class="note">Company identities and external signals are real. Internal behaviour and size bands are synthetic, so internal numbers are illustrative. 79 accounts is small, and thresholds could move on a different snapshot.</p></section>
+
+<footer>
+  Built by <b>Ifeoma Orika</b>. I turn commercial, product, regulatory and trade data into decisions teams can act on.
+  <div class="proj">Other projects: <a href="https://ifeomaorika.github.io/vessel-operations-desk/">Vessel Operations Desk</a> <a href="https://ifeomaorika.github.io/flag-changes-after-sanctions/">Flag Hopping After Sanctions</a> <a href="https://ifeomaorika.github.io/west-african-port-intelligence/">West African Port Intelligence</a> <a href="https://ifeomaorika.github.io/nigerian-sector-intelligence/">Nigeria Sector Intelligence</a> <a href="https://ifeomaorika.github.io/what-sales-sees/">What Sales Sees</a> <a href="https://ifeomaorika.github.io/plait-external-intent/">Plait External Intent</a> <a href="https://ifeomaorika.github.io/plait-deal-execution/">Plait Deal Execution</a></div>
+</footer>
+</div>
+
+</body>
+</html>
